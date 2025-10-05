@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fatmala Portfolio</title>
+    <link rel="icon" 
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        .font-poppins {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .font-merri {
+            font-family: 'Merriweather', serif;
+        }
+
+        .font-script {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+            /* tinggi navbar */
+        }
+
+
+        .font-cursive {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        /* CSS baru dan diperbarui untuk Pola Titik-Titik (Dot Pattern) yang konsisten */
+        .dot-pattern-pink {
+            background-color: #ffffff;
+            /* Warna latar belakang dasar */
+            background-image: radial-gradient(#f9a8d4 1px, transparent 1px);
+            /* #f9a8d4 adalah pink-300 */
+            background-size: 15px 15px;
+            /* Jarak antar titik, disamakan untuk semua section */
+            opacity: 0.4;
+            /* Tingkat transparansi, disamakan untuk semua section */
+        }
+    </style>
+    <script src="./node.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({
+        duration: 1000,  // durasi animasi
+        once: true,      // animasi hanya jalan sekali
+        startEvent: 'DOMContentLoaded' // biar langsung siap setelah load
+    });
+</script>
+
+<body class="bg-white text-gray-900">
+    <nav class="fixed top-0 w-full bg-pink-400/40 backdrop-blur-lg text-white py-4 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto flex justify-between items-center px-6">
+
+            <!-- Brand -->
+            <a href="#home" class="text-3xl md:text-4xl font-script text-white">
+                Fat Malasari
+            </a>
+
+            <!-- Burger Button (hanya muncul di mobile) -->
+            <button id="menu-btn" class="md:hidden focus:outline-none">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+
+            <!-- Menu -->
+            <ul id="menu" class="hidden md:flex gap-8 text-lg font-cursive">
+                <li>
+                    <a href="#home"
+                        class="relative after:content-[''] after:absolute after:w-0 after:h-[2px] after:bg-white after:left-0 after:-bottom-1 hover:after:w-full after:transition-all after:duration-300">
+                        Home
+                    </a>
+                </li>
+                <li>
+                    <a href="#about"
+                        class="relative after:content-[''] after:absolute after:w-0 after:h-[2px] after:bg-white after:left-0 after:-bottom-1 hover:after:w-full after:transition-all after:duration-300">
+                        About
+                    </a>
+                </li>
+                <li>
+                    <a href="#experience"
+                        class="relative after:content-[''] after:absolute after:w-0 after:h-[2px] after:bg-white after:left-0 after:-bottom-1 hover:after:w-full after:transition-all after:duration-300">
+                        Experience
+                    </a>
+                </li>
+                <li>
+                    <a href="#achievements"
+                        class="relative after:content-[''] after:absolute after:w-0 after:h-[2px] after:bg-white after:left-0 after:-bottom-1 hover:after:w-full after:transition-all after:duration-300">
+                        Achievements
+                    </a>
+                </li>
+                <li>
+                    <a href="#skills"
+                        class="relative after:content-[''] after:absolute after:w-0 after:h-[2px] after:bg-white after:left-0 after:-bottom-1 hover:after:w-full after:transition-all after:duration-300">
+                        Skills
+                    </a>
+                </li>
+                <li>
+                    <a href="#projects"
+                        class="relative after:content-[''] after:absolute after:w-0 after:h-[2px] after:bg-white after:left-0 after:-bottom-1 hover:after:w-full after:transition-all after:duration-300">
+                        Projects
+                    </a>
+                </li>
+                <li>
+                    <a href="#contact"
+                        class="relative after:content-[''] after:absolute after:w-0 after:h-[2px] after:bg-white after:left-0 after:-bottom-1 hover:after:w-full after:transition-all after:duration-300">
+                        Contact
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Dropdown menu untuk mobile -->
+        <div id="mobile-menu"
+            class="hidden absolute top-full left-0 w-full bg-pink-500/95 backdrop-blur-lg px-6 pb-4 md:hidden shadow-md z-40">
+            <ul class="flex flex-col gap-4 text-lg font-cursive py-4">
+                <li><a href="#home" class="block hover:text-white/80">Home</a></li>
+                <li><a href="#about" class="block hover:text-white/80">About</a></li>
+                <li><a href="#experience" class="block hover:text-white/80">Experience</a></li>
+                <li><a href="#achievements" class="block hover:text-white/80">Achievements</a></li>
+                <li><a href="#skills" class="block hover:text-white/80">Skills</a></li>
+                <li><a href="#projects" class="block hover:text-white/80">Projects</a></li>
+                <li><a href="#contact" class="block hover:text-white/80">Contact</a></li>
+            </ul>
+        </div>
+
+    </nav>
+
+    <script>
+        const menuBtn = document.getElementById("menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+
+        menuBtn.addEventListener("click", () => {
+            mobileMenu.classList.toggle("hidden");
+        });
+
+        // Tutup menu setelah klik link
+        document.querySelectorAll("#mobile-menu a").forEach(link => {
+            link.addEventListener("click", () => {
+                mobileMenu.classList.add("hidden");
+            });
+        });
+    </script>
+
+    <!-- Home -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center bg-white px-6 md:px-10"
+        data-aos="fade-up" data-aos-duration="1000">
+
+        <div class="absolute inset-0 dot-pattern-pink z-0"></div>
+
+        <div class="flex flex-col md:flex-row items-center justify-center gap-10 w-full max-w-6xl z-10 relative">
+
+            <!-- Teks -->
+            <div class="flex-1 text-center md:text-left" data-aos="fade-right" data-aos-delay="200">
+                <h1 class="text-5xl font-script text-gray-800 mb-4">Fat Malasari</h1>
+
+                <!-- Tempat typing effect -->
+                <h2 class="text-3xl md:text-6xl font-extrabold text-pink-500 tracking-wide">
+                    <span id="home-typing"></span>
+                    <span id="home-cursor" class="animate-pulse">|</span>
+                </h2>
+            </div>
+
+            <!-- Foto -->
+            <div class="flex-1 text-center" data-aos="zoom-in" data-aos-delay="400">
+                <div class="relative w-48 md:w-80 mx-auto rounded-[50%/60%] overflow-hidden shadow-lg">
+                    <img src="./asset/Myfoto/Home.JPG" alt="Foto Kamu" class="w-full h-auto object-cover">
+                </div>
+            </div>
+        </div>
+
+        <svg class="absolute bottom-0 left-0 w-full z-10" viewBox="0 0 1440 320">
+            <path fill="#ec4899" fill-opacity="0.5"
+                d="M0,288L48,272C96,256,192,224,288,197.3C384,171,480,149,576,160C672,171,768,213,864,218.7C960,224,1056,192,1152,160C1248,128,1344,96,1392,80L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z">
+            </path>
+        </svg>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="relative min-h-screen z-20 flex items-center bg-white px-4 md:px-10 overflow-hidden">
+
+        <!-- Wave Pink Atas -->
+        <svg class="absolute top-0 left-0 w-full rotate-180 z-10" viewBox="0 0 1440 320">
+            <path fill="#ec4899" fill-opacity="0.5"
+                d="M0,288L48,272C96,256,192,224,288,197.3C384,171,480,149,576,160C672,171,768,213,864,218.7C960,224,1056,192,1152,160C1248,128,1344,96,1392,80L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z">
+            </path>
+        </svg>
+
+        <div class="absolute inset-0 dot-pattern-pink z-0"></div>
+
+        <div class="flex flex-col md:flex-row items-center justify-between w-full gap-6 md:gap-10 relative z-20">
+
+            <!-- Foto -->
+            <div class="flex-1 min-w-[160px] order-1 md:order-2 text-center" data-aos="zoom-in">
+                <div
+                    class="relative w-40 md:w-80 mx-auto rounded-[50%/60%] overflow-hidden shadow-lg border-4 border-pink-300">
+                    <img src="./asset/Myfoto/About.jpg" alt="Foto Kamu" class="w-full h-auto object-cover">
+                </div>
+            </div>
+
+            <!-- Teks -->
+            <div class="flex-1 min-w-[220px] order-2 md:order-1 flex justify-center" data-aos="fade-right">
+                <div class="bg-white/80 border border-pink-200 rounded-2xl shadow-lg p-4 md:p-8 max-w-2xl text-center">
+                    <h2 class="text-3xl md:text-4xl font-cursive font-bold text-pink-500 mb-4">
+                        About Me
+                    </h2>
+
+                    <!-- Efek Typing -->
+                    <p class="font-merri text-gray-700 text-sm md:text-lg leading-relaxed tracking-wide">
+                        <span id="typing-text"></span>
+                        <span id="cursor" class="text-pink-500 font-extrabold text-lg md:text-xl animate-pulse">|</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience-achievements"
+        class="relative min-h-screen bg-white px-6 md:px-10 py-8 md:py-16 text-gray-900">
+        <div class="absolute inset-0 dot-pattern-pink z-0"></div>
+
+        <div class="relative max-w-6xl mx-auto space-y-12 md:space-y-20">
+
+            <!-- ================= EXPERIENCE ================= -->
+            <div id="experience">
+                <h1 class="text-4xl font-cursive font-bold text-pink-500 text-center mb-12" data-aos="fade-up"
+                    data-aos-duration="800">
+                    Experience
+                </h1>
+                <div class="space-y-6">
+
+                    <!-- SMP -->
+                    <div class="border border-pink-400 rounded-lg shadow-md bg-white/80 backdrop-blur-sm"
+                        data-aos="fade-up" data-aos-duration="1000">
+                        <button
+                            class="w-full flex items-center justify-between p-4 bg-pink-50/80 text-gray-900 font-bold toggle-btn">
+                            <span class="flex-1 text-left">SMPN 6 Jakarta (2020 - 2023)</span>
+                            <span class="icon text-xl text-pink-500">></span>
+                        </button>
+                        <div class="hidden p-4 bg-white border-t border-pink-200 space-y-4">
+
+                            <div class="flex flex-col md:flex-row items-center gap-6" data-aos="fade-up"
+                                data-aos-delay="100">
+                                <img src="./asset/Experience/SMPN 6/Ketua Paskib.jpg"
+                                    class="w-32 h-32 object-cover rounded-lg border-2 border-pink-300 shadow-md">
+                                <div class="flex-1 text-center md:text-left">
+                                    <h3 class="font-semibold text-pink-500">Ketua Ekstrakurikuler Paskibra (2022 - 2023)
+                                    </h3>
+                                    <p class="text-gray-700 mt-2">Memimpin, mengoordinasikan, dan mengawasi kegiatan
+                                        paskibra dari latihan hingga upacara.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col md:flex-row items-center gap-6" data-aos="fade-up"
+                                data-aos-delay="200">
+                                <img src="./asset/Experience/SMPN 6/Ketua Sekbid Osis.jpg"
+                                    class="w-32 h-32 object-cover rounded-lg border-2 border-pink-300 shadow-md">
+                                <div class="flex-1 text-center md:text-left">
+                                    <h3 class="font-semibold text-pink-500">Ketua SEKBID 4 OSIS (2021 - 2022)</h3>
+                                    <p class="text-gray-700 mt-2">Mengelola program kerja pengembangan kepribadian &
+                                        budi pekerti luhur di sekolah.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col md:flex-row items-center gap-6" data-aos="fade-up"
+                                data-aos-delay="300">
+                                <img src="./asset/Experience/SMPN 6/Wakil Ketua Pramuka.jpg"
+                                    class="w-32 h-32 object-cover rounded-lg border-2 border-pink-300 shadow-md">
+                                <div class="flex-1 text-center md:text-left">
+                                    <h3 class="font-semibold text-pink-500">Wakil Ketua Pramuka Inti Putri (2022 - 2023)
+                                    </h3>
+                                    <p class="text-gray-700 mt-2">Mendampingi ketua mengoordinasikan kegiatan, memimpin
+                                        latihan, dan membina kedisiplinan.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col md:flex-row items-center gap-6" data-aos="fade-up"
+                                data-aos-delay="400">
+                                <img src="./asset/Experience/SMPN 6/Anggota MPK.jpg"
+                                    class="w-32 h-32 object-cover rounded-lg border-2 border-pink-300 shadow-md">
+                                <div class="flex-1 text-center md:text-left">
+                                    <h3 class="font-semibold text-pink-500">Anggota MPK Komisi A (2023)</h3>
+                                    <p class="text-gray-700 mt-2">Mengawasi program OSIS bidang Ketuhanan & Kepribadian,
+                                        memberi evaluasi & menjaga transparansi.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SMK -->
+                    <div class="border border-pink-400 rounded-lg shadow-md bg-white/80 backdrop-blur-sm"
+                        data-aos="fade-up" data-aos-duration="1000">
+                        <button
+                            class="w-full flex items-center justify-between p-4 bg-pink-50/80 text-gray-900 font-bold toggle-btn">
+                            <span class="flex-1 text-left">SMKN 48 Jakarta (2023 - 2026)</span>
+                            <span class="icon text-xl text-pink-500">></span>
+                        </button>
+                        <div class="hidden p-4 bg-white border-t border-pink-200 space-y-4">
+
+                            <div class="flex flex-col md:flex-row items-center gap-6" data-aos="fade-up"
+                                data-aos-delay="100">
+                                <img src="./asset/Experience/SMKN 48/Wakil MPK.JPG"
+                                    class="w-32 h-32 object-cover rounded-lg border-2 border-pink-300 shadow-md">
+                                <div class="flex-1 text-center md:text-left">
+                                    <h3 class="font-semibold text-pink-500">Wakil Ketua Umum MPK (2024 - 2025)</h3>
+                                    <p class="text-gray-700 mt-2">Memimpin dan bertanggung jawab atas Komisi 3
+                                        (Aspirasi), Komisi 4 (Humas), dan Komisi 5 (SDM).</p>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col md:flex-row items-center gap-6" data-aos="fade-up"
+                                data-aos-delay="200">
+                                <img src="./asset/Experience/SMKN 48/Teather.jpg"
+                                    class="w-32 h-32 object-cover rounded-lg border-2 border-pink-300 shadow-md">
+                                <div class="flex-1 text-center md:text-left">
+                                    <h3 class="font-semibold text-pink-500">Ekstrakurikuler Teater - Divisi Ticketing
+                                        (2023 - 2025)</h3>
+                                    <p class="text-gray-700 mt-2">Mengurus perencanaan & distribusi tiket pertunjukan,
+                                        penjualan, serta aktif dalam dunia acting.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= ACHIEVEMENTS ================= -->
+            <div id="achievements">
+                <h1 class="text-4xl font-cursive font-bold text-pink-500 text-center mb-12" data-aos="fade-up"
+                    data-aos-duration="800">
+                    Achievements
+                </h1>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <!-- Achievement 1: Olimpiade Nasional Bahasa Indonesia -->
+    <div class="border border-pink-400 rounded-lg shadow-md bg-white/80 backdrop-blur-sm"
+        data-aos="fade-up" data-aos-delay="100">
+        <button class="w-full flex items-center justify-between p-4 bg-pink-50/80 
+         text-gray-900 font-bold toggle-btn text-left">
+            <span class="flex-1 text-left">Olimpiade Nasional Bahasa Indonesia</span>
+            <span class="icon text-xl text-pink-500">></span>
+        </button>
+        <div class="hidden p-4 bg-white border-t border-pink-200">
+            <img src="./asset/achievement/Bind Olimpiade Nasional Sains Bahasa.png"
+                class="w-full max-w-md mx-auto mb-4 rounded shadow">
+            <p class="text-gray-700 text-center">Pencapaian di Ajang kompetisi Tingkat Nasional bertajuk
+                ONSB (Olimpiade Nasional Sains dan Bahasa)</p>
+        </div>
+    </div>
+
+    <!-- Achievement 2: Olimpiade Nasional Ekonomi -->
+    <div class="border border-pink-400 rounded-lg shadow-md bg-white/80 backdrop-blur-sm"
+        data-aos="fade-up" data-aos-delay="200">
+        <button class="w-full flex items-center justify-between p-4 bg-pink-50/80 
+         text-gray-900 font-bold toggle-btn text-left">
+            <span class="flex-1 text-left">Olimpiade Nasional Ekonomi</span>
+            <span class="icon text-xl text-pink-500">></span>
+        </button>
+        <div class="hidden p-4 bg-white border-t border-pink-200">
+            <img src="./asset/achievement/Eko Olimpiade Nasional.png"
+                class="w-full max-w-md mx-auto mb-4 rounded shadow">
+            <p class="text-gray-700 text-center">Pencapaian di Ajang kompetisi Tingkat Nasional bertajuk
+                ONSB (Olimpiade Nasional Sains dan Bahasa)</p>
+        </div>
+    </div>
+
+    <!-- Achievement 3: Olimpiade Nasional Matematika -->
+    <div class="border border-pink-400 rounded-lg shadow-md bg-white/80 backdrop-blur-sm"
+        data-aos="fade-up" data-aos-delay="300">
+        <button class="w-full flex items-center justify-between p-4 bg-pink-50/80 
+         text-gray-900 font-bold toggle-btn text-left">
+            <span class="flex-1 text-left">Olimpiade Nasional Matematika</span>
+            <span class="icon text-xl text-pink-500">></span>
+        </button>
+        <div class="hidden p-4 bg-white border-t border-pink-200">
+            <img src="./asset/achievement/MTK Olimpiade Nasional Sains.png"
+                class="w-full max-w-md mx-auto mb-4 rounded shadow">
+            <p class="text-gray-700 text-center">Pencapaian di Ajang kompetisi Tingkat Nasional bertajuk
+                ONSB (Olimpiade Nasional Sains dan Bahasa)</p>
+        </div>
+    </div>
+
+    <!-- Achievement 4: Olimpiade Nasional Sosiologi -->
+    <div class="border border-pink-400 rounded-lg shadow-md bg-white/80 backdrop-blur-sm"
+        data-aos="fade-up" data-aos-delay="400">
+        <button class="w-full flex items-center justify-between p-4 bg-pink-50/80 
+         text-gray-900 font-bold toggle-btn text-left">
+            <span class="flex-1 text-left">Olimpiade Nasional Sosiologi</span>
+            <span class="icon text-xl text-pink-500">></span>
+        </button>
+        <div class="hidden p-4 bg-white border-t border-pink-200">
+            <img src="./asset/achievement/Sosio Olimpiade Nasional.png"
+                class="w-full max-w-md mx-auto mb-4 rounded shadow">
+            <p class="text-gray-700 text-center">Pencapaian di Ajang kompetisi Tingkat Nasional bertajuk
+                ONSB (Olimpiade Nasional Sains dan Bahasa)</p>
+        </div>
+    </div>
+
+    <!-- Achievement 5: Gerakan Seniman Masuk Sekolah -->
+    <div class="border border-pink-400 rounded-lg shadow-md bg-white/80 backdrop-blur-sm"
+        data-aos="fade-up" data-aos-delay="500">
+        <button class="w-full flex items-center justify-between p-4 bg-pink-50/80 
+         text-gray-900 font-bold toggle-btn text-left">
+            <span class="flex-1 text-left">Gerakan Seniman Masuk Sekolah</span>
+            <span class="icon text-xl text-pink-500">></span>
+        </button>
+        <div class="hidden p-4 bg-white border-t border-pink-200">
+            <img src="./asset/achievement/Gerakan Seniman Masuk Sekolah.png"
+                class="w-full max-w-md mx-auto mb-4 rounded shadow">
+            <p class="text-gray-700 text-center">Sebagai Peserta Gerakan Seniman Masuk Sekolah</p>
+        </div>
+    </div>
+
+    <!-- Achievement 6: Seminar Kunci Remaja -->
+    <div class="border border-pink-400 rounded-lg shadow-md bg-white/80 backdrop-blur-sm"
+        data-aos="fade-up" data-aos-delay="600">
+        <button class="w-full flex items-center justify-between p-4 bg-pink-50/80 
+         text-gray-900 font-bold toggle-btn text-left">
+            <span class="flex-1 text-left">Seminar Kunci Remaja Menemukan Kekuatan Diri</span>
+            <span class="icon text-xl text-pink-500">></span>
+        </button>
+        <div class="hidden p-4 bg-white border-t border-pink-200">
+            <img src="./asset/achievement/Seminar Kunci Remaja.png"
+                class="w-full max-w-md mx-auto mb-4 rounded shadow">
+            <p class="text-gray-700 text-center">Sebagai Peserta Seminar Kunci Remaja Menemukan Kekuatan Diri</p>
+        </div>
+    </div>
+
+    <!-- Achievement 7: Top 30 Youth Idea -->
+    <div class="border border-pink-400 rounded-lg shadow-md bg-white/80 backdrop-blur-sm"
+        data-aos="fade-up" data-aos-delay="700">
+        <button class="w-full flex items-center justify-between p-4 bg-pink-50/80 
+         text-gray-900 font-bold toggle-btn text-left">
+            <span class="flex-1 text-left">Top 30 Youth Idea Community Indonesia</span>
+            <span class="icon text-xl text-pink-500">></span>
+        </button>
+        <div class="hidden p-4 bg-white border-t border-pink-200">
+            <img src="./asset/achievement/Youth Idea Community.png"
+                class="w-full max-w-md mx-auto mb-4 rounded shadow">
+            <p class="text-gray-700 text-center">Menjadi Top 30 di Youth Idea Community Indonesia</p>
+        </div>
+    </div>
+
+    <!-- Achievement 8: Edu Talk Ramadhan -->
+    <div class="border border-pink-400 rounded-lg shadow-md bg-white/80 backdrop-blur-sm"
+        data-aos="fade-up" data-aos-delay="800">
+        <button class="w-full flex items-center justify-between p-4 bg-pink-50/80 
+         text-gray-900 font-bold toggle-btn text-left">
+            <span class="flex-1 text-left">Edu Talk Ramadhan dan Buka Puasa Bersama Osis</span>
+            <span class="icon text-xl text-pink-500">></span>
+        </button>
+        <div class="hidden p-4 bg-white border-t border-pink-200">
+            <img src="./asset/achievement/Edu Talk Ramadhan.png"
+                class="w-full max-w-md mx-auto mb-4 rounded shadow">
+            <p class="text-gray-700 text-center">Sebagai Peserta Edu Talk Ramadhan dan Buka Puasa Bersama Osis se-DKI Jakarta</p>
+        </div>
+    </div>
+
+    <!-- Achievement 9: Seminar Wirausaha (Full Width) -->
+    <div class="border border-pink-400 rounded-lg shadow-md bg-white/80 backdrop-blur-sm md:col-span-2"
+        data-aos="fade-up" data-aos-delay="900">
+        <button class="w-full flex items-center justify-between p-4 bg-pink-50/80 
+         text-gray-900 font-bold toggle-btn text-left">
+            <span class="flex-1 text-left">Seminar Wirausaha</span>
+            <span class="icon text-xl text-pink-500">></span>
+        </button>
+        <div class="hidden p-4 bg-white border-t border-pink-200">
+            <img src="./asset/achievement/Seminar Wirausaha.png"
+                class="w-full max-w-md mx-auto mb-4 rounded shadow">
+            <p class="text-gray-700 text-center">Sebagai Peserta Seminar Wirausaha; Strategi Menjadi
+                Wirausaha Muda di Era Digital</p>
+        </div>
+    </div>
+</div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Skill -->
+    <section id="skills" class="relative min-h-screen bg-white px-10 py-16 text-gray-900 overflow-hidden">
+        <div class="absolute inset-0 dot-pattern-pink z-0"></div>
+        <div class="relative max-w-5xl mx-auto text-center z-10" data-aos="fade-up" data-aos-duration="1000">
+            <h1 class="text-2xl font-cursive font-bold text-pink-500 mb-6" data-aos="zoom-in" data-aos-delay="200">
+                My Skills
+            </h1>
+
+            <!-- Hard Skills -->
+            <h3 class="text-xl font-semibold text-gray-800 mb-4" data-aos="fade-right" data-aos-delay="300">
+                Hard Skills
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 mb-8">
+                <div class="p-4 bg-white/80 border border-pink-200 rounded shadow flex items-start gap-3"
+                    data-aos="zoom-in" data-aos-delay="100">
+                    <i class="fa-solid fa-pen-nib text-pink-500 text-xl mt-1"></i>
+                    <div class="flex flex-col items-start text-left">
+                        <p class="font-bold">Copywriting</p>
+                        <span class="text-sm text-pink-500">Advanced</span>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-white/80 border border-pink-200 rounded shadow flex items-start gap-3"
+                    data-aos="zoom-in" data-aos-delay="200">
+                    <i class="fa-solid fa-file-pen text-pink-500 text-xl mt-1"></i>
+                    <div class="flex flex-col items-start text-left">
+                        <p class="font-bold">Proofreading</p>
+                        <span class="text-sm text-pink-500">Advanced</span>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-white/80 border border-pink-200 rounded shadow flex items-start gap-3"
+                    data-aos="zoom-in" data-aos-delay="300">
+                    <i class="fa-solid fa-keyboard text-pink-500 text-xl mt-1"></i>
+                    <div class="flex flex-col items-start text-left">
+                        <p class="font-bold">Content Writing</p>
+                        <span class="text-sm text-pink-500">Advanced</span>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-white/80 border border-pink-200 rounded shadow flex items-start gap-3"
+                    data-aos="zoom-in" data-aos-delay="400">
+                    <i class="fa-solid fa-calendar-days text-pink-500 text-xl mt-1"></i>
+                    <div class="flex flex-col items-start text-left">
+                        <p class="font-bold">Content Planning</p>
+                        <span class="text-sm text-pink-500">Advanced</span>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-white/80 border border-pink-200 rounded shadow flex items-start gap-3"
+                    data-aos="zoom-in" data-aos-delay="500">
+                    <i class="fa-brands fa-google text-pink-500 text-xl mt-1"></i>
+                    <div class="flex flex-col items-start text-left">
+                        <p class="font-bold">Google Workspace</p>
+                        <span class="text-sm text-pink-500">Intermediate</span>
+                        <p class="text-xs text-gray-500">Docs, Slides, Sheets, Drive</p>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-white/80 border border-pink-200 rounded shadow flex items-start gap-3"
+                    data-aos="zoom-in" data-aos-delay="600">
+                    <i class="fa-brands fa-tiktok text-pink-500 text-xl mt-1"></i>
+                    <div class="flex flex-col items-start text-left">
+                        <p class="font-bold">TikTok Studio</p>
+                        <span class="text-sm text-pink-500">Intermediate</span>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-white/80 border border-pink-200 rounded shadow flex items-start gap-3"
+                    data-aos="zoom-in" data-aos-delay="700">
+                    <i class="fa-solid fa-video text-pink-500 text-xl mt-1"></i>
+                    <div class="flex flex-col items-start text-left">
+                        <p class="font-bold">Video Editing</p>
+                        <span class="text-sm text-pink-500">Basic</span>
+                        <p class="text-xs text-gray-500">CapCut, Alight Motion</p>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-white/80 border border-pink-200 rounded shadow flex items-start gap-3"
+                    data-aos="zoom-in" data-aos-delay="800">
+                    <i class="fa-solid fa-palette text-pink-500 text-xl mt-1"></i>
+                    <div class="flex flex-col items-start text-left">
+                        <p class="font-bold">Design</p>
+                        <span class="text-sm text-pink-500">Basic</span>
+                        <p class="text-xs text-gray-500">Canva</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Soft Skills -->
+            <h3 class="text-xl font-semibold text-gray-800 mb-4" data-aos="fade-right" data-aos-delay="300">
+                Soft Skills
+            </h3>
+            <div class="flex flex-wrap justify-center gap-3">
+                <span class="px-4 py-2 bg-pink-100 text-pink-600 rounded-full shadow flex items-center gap-2"
+                    data-aos="fade-up" data-aos-delay="100">
+                    <i class="fa-solid fa-user-tie"></i> Leadership
+                </span>
+                <span class="px-4 py-2 bg-pink-100 text-pink-600 rounded-full shadow flex items-center gap-2"
+                    data-aos="fade-up" data-aos-delay="200">
+                    <i class="fa-solid fa-handshake"></i> Networking
+                </span>
+                <span class="px-4 py-2 bg-pink-100 text-pink-600 rounded-full shadow flex items-center gap-2"
+                    data-aos="fade-up" data-aos-delay="300">
+                    <i class="fa-solid fa-microphone"></i> Public Speaking
+                </span>
+                <span class="px-4 py-2 bg-pink-100 text-pink-600 rounded-full shadow flex items-center gap-2"
+                    data-aos="fade-up" data-aos-delay="400">
+                    <i class="fa-solid fa-people-group"></i> Team Work
+                </span>
+                <span class="px-4 py-2 bg-pink-100 text-pink-600 rounded-full shadow flex items-center gap-2"
+                    data-aos="fade-up" data-aos-delay="500">
+                    <i class="fa-solid fa-lightbulb"></i> Creative
+                </span>
+                <span class="px-4 py-2 bg-pink-100 text-pink-600 rounded-full shadow flex items-center gap-2"
+                    data-aos="fade-up" data-aos-delay="600">
+                    <i class="fa-solid fa-puzzle-piece"></i> Problem Solving
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- My Project -->
+    <section id="projects" class="relative min-h-screen bg-white px-6 py-16">
+        <div class="absolute inset-0 dot-pattern-pink z-0"></div>
+
+        <div class="max-w-7xl mx-auto relative z-10">
+            <h1 class="text-2xl font-cursive font-bold text-pink-500 mb-6 text-center" data-aos="zoom-in"
+                data-aos-duration="800">
+                My Projects
+            </h1>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6">
+
+                <div class="bg-white shadow-md rounded-lg overflow-hidden flex flex-col" data-aos="fade-up"
+                    data-aos-delay="100">
+                    <img src="./asset/Project/Content Pillar.png" alt="Content Pillar" class="w-full h-28 object-cover">
+                    <div class="p-4 flex-1 flex flex-col">
+                        <h3 class="text-lg font-semibold mb-1">Content Pillar</h3>
+                        <p class="text-gray-600 text-sm mb-3">
+                            Content pillar terdiri dari Relatable School Life, Drama, Fun, Trend, dan Inspirational
+                            Moments.
+                        </p>
+                        <a href="https://docs.google.com/spreadsheets/d/1NuYAZAkUeYpnZ6wJ39m0am8cWrsSSnfC3tNoMmzXh04/edit?usp=drivesdk"
+                            target="_blank"
+                            class="mt-auto inline-block bg-pink-500 text-white text-sm px-3 py-1.5 rounded-lg hover:bg-pink-600 transition">
+                            View Project
+                        </a>
+                    </div>
+                </div>
+
+                <div class="bg-white shadow-md rounded-lg overflow-hidden flex flex-col" data-aos="fade-up"
+                    data-aos-delay="200">
+                    <img src="./asset/Project/Script Content.png" alt="Script Content" class="w-full h-28 object-cover">
+                    <div class="p-4 flex-1 flex flex-col">
+                        <h3 class="text-lg font-semibold mb-1">Script Content</h3>
+                        <p class="text-gray-600 text-sm mb-3">
+                            Script konten TikTok dengan format funnel marketing: hook → isi → CTA + hashtag.
+                        </p>
+                        <a href="https://docs.google.com/spreadsheets/d/10lK2yfD3y-GjaAjEvEgZPNJiPaijVSFXB-z0n2xgdUw/edit?usp=drivesdk"
+                            target="_blank"
+                            class="mt-auto inline-block bg-pink-500 text-white text-sm px-3 py-1.5 rounded-lg hover:bg-pink-600 transition">
+                            View Project
+                        </a>
+                    </div>
+                </div>
+
+                <div class="bg-white shadow-md rounded-lg overflow-hidden flex flex-col" data-aos="fade-up"
+                    data-aos-delay="300">
+                    <img src="./asset/Project/Project Content.png" alt="Project Content"
+                        class="w-full h-28 object-cover">
+                    <div class="p-4 flex-1 flex flex-col">
+                        <h3 class="text-lg font-semibold mb-1">Project Content</h3>
+                        <p class="text-gray-600 text-sm mb-3">
+                            Project di TikTok Studio dengan capaian views tinggi, RR bagus, ER positif, growth followers
+                            konsisten.
+                        </p>
+                        <a href="https://docs.google.com/spreadsheets/d/1BCmATdnFMoGz2bV4ogXqXtGXFjItrvqt7N4_WJPACSA/edit?usp=drivesdk"
+                            target="_blank"
+                            class="mt-auto inline-block bg-pink-500 text-white text-sm px-3 py-1.5 rounded-lg hover:bg-pink-600 transition">
+                            View Project
+                        </a>
+                    </div>
+                </div>
+
+                <div class="bg-white shadow-md rounded-lg overflow-hidden flex flex-col" data-aos="fade-up"
+                    data-aos-delay="400">
+                    <img src="./asset/Project/Caption Tiktok.png" alt="Caption TikTok" class="w-full h-28 object-cover">
+                    <div class="p-4 flex-1 flex flex-col">
+                        <h3 class="text-lg font-semibold mb-1">Caption TikTok</h3>
+                        <p class="text-gray-600 text-sm mb-3">
+                            Caption dengan formula Hook, Isi, CTA, Hashtag → engagement tinggi dan soft selling organik.
+                        </p>
+                        <a href="https://docs.google.com/spreadsheets/d/1q4lisgT0OLNyz7_aok1W2xAOEmcWQhuqh-NmoxwJmCw/edit?usp=drivesdk"
+                            target="_blank"
+                            class="mt-auto inline-block bg-pink-500 text-white text-sm px-3 py-1.5 rounded-lg hover:bg-pink-600 transition">
+                            View Project
+                        </a>
+                    </div>
+                </div>
+
+                <div class="bg-white shadow-md rounded-lg overflow-hidden flex flex-col" data-aos="fade-up"
+                    data-aos-delay="500">
+                    <img src="./asset/Project/Caption Instagram.png" alt="Caption Instagram"
+                        class="w-full h-28 object-cover">
+                    <div class="p-4 flex-1 flex flex-col">
+                        <h3 class="text-lg font-semibold mb-1">Caption Instagram</h3>
+                        <p class="text-gray-600 text-sm mb-3">
+                            Formula Hook, Isi, CTA, Hashtag untuk meningkatkan engagement & awareness di Instagram.
+                        </p>
+                        <a href="https://docs.google.com/spreadsheets/d/1ljd63XHt_cwDxajfnYUYyi0DvF6R7LaS9opnDzsd9Oo/edit?usp=drivesdk"
+                            target="_blank"
+                            class="mt-auto inline-block bg-pink-500 text-white text-sm px-3 py-1.5 rounded-lg hover:bg-pink-600 transition">
+                            View Project
+                        </a>
+                    </div>
+                </div>
+
+                <div class="bg-white shadow-md rounded-lg overflow-hidden flex flex-col" data-aos="fade-up"
+                    data-aos-delay="600">
+                    <img src="./asset/Project/Video Campaign.png" alt="Video Campaign" class="w-full h-28 object-cover">
+                    <div class="p-4 flex-1 flex flex-col">
+                        <h3 class="text-lg font-semibold mb-1">Video Campaign</h3>
+                        <p class="text-gray-600 text-sm mb-3">
+                            Kumpulan video campaign dengan performa tinggi, meningkatkan views, ER, dan followers.
+                        </p>
+                        <a href="https://drive.google.com/drive/folders/1sw3WZ_reAiCMY3f9rb1nXtaDlOLHAAFW"
+                            target="_blank"
+                            class="mt-auto inline-block bg-pink-500 text-white text-sm px-3 py-1.5 rounded-lg hover:bg-pink-600 transition">
+                            View Project
+                        </a>
+                    </div>
+                </div>
+
+                <div class="bg-white shadow-md rounded-lg overflow-hidden flex flex-col" data-aos="fade-up"
+                    data-aos-delay="700">
+                    <img src="./asset/Project/Desain Project.png" alt="Designs" class="w-full h-28 object-cover">
+                    <div class="p-4 flex-1 flex flex-col">
+                        <h3 class="text-lg font-semibold mb-1">Design Projects</h3>
+                        <p class="text-gray-600 text-sm mb-3">
+                            Koleksi desain kreatif (poster, feeds, konten digital) menggunakan Canva & tools pendukung.
+                        </p>
+                        <a href="https://drive.google.com/drive/folders/1TV4L5YCDAZdd68_duGmdmUIcrxJ2ffbB"
+                            target="_blank"
+                            class="mt-auto inline-block bg-pink-500 text-white text-sm px-3 py-1.5 rounded-lg hover:bg-pink-600 transition">
+                            View Project
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Me -->
+    <footer id="contact" class="relative bg-pink-500 text-white overflow-hidden py-6 md:py-8 px-6 md:px-0">
+        <div class="relative max-w-4xl mx-auto text-center mt-6">
+            <h1 class="text-2xl font-cursive font-bold text-white mb-6 text-center" data-aos="zoom-in"
+                data-aos-duration="800">
+                Contact Me
+            </h1>
+
+            <div class="flex flex-wrap justify-center gap-10">
+                <a href="mailto:fatmalasari0308@gmail.com" target="_blank"
+                    class="flex flex-col items-center hover:text-white/80 transition" data-aos="fade-up"
+                    data-aos-delay="100">
+                    <i class="fa-solid fa-envelope text-3xl text-white animate-bounce"></i>
+                    <span class="mt-2 text-sm">Email</span>
+                </a>
+
+                <a href="https://instagram.com/narumeyla" target="_blank"
+                    class="flex flex-col items-center hover:text-white/80 transition" data-aos="fade-up"
+                    data-aos-delay="200">
+                    <i class="fa-brands fa-instagram text-3xl text-white animate-pulse"></i>
+                    <span class="mt-2 text-sm">@narumeyla</span>
+                </a>
+
+                <a href="https://tiktok.com/@twobestiew" target="_blank"
+                    class="flex flex-col items-center hover:text-white/80 transition" data-aos="fade-up"
+                    data-aos-delay="300">
+                    <i class="fa-brands fa-tiktok text-3xl text-white animate-spin"></i>
+                    <span class="mt-2 text-sm">@twobestiew</span>
+                </a>
+
+                <a href="https://tiktok.com/@lameyila" target="_blank"
+                    class="flex flex-col items-center hover:text-white/80 transition" data-aos="fade-up"
+                    data-aos-delay="400">
+                    <i class="fa-brands fa-tiktok text-3xl text-white animate-spin"></i>
+                    <span class="mt-2 text-sm">@lameyila</span>
+                </a>
+            </div>
+
+            <div class="mt-6 border-t border-white pt-4" data-aos="fade-in" data-aos-delay="600">
+                <p class="text-xs text-white/80">
+                    © 2025 Fatmalasari. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
